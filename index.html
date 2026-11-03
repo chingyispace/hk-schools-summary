@@ -3,191 +3,143 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>香港升學資訊總覽 - 2026-10-19 更新</title>
+    <title>香港升學總結 - 2026-11-02 更新</title>
     <style>
-        body { font-family: "Microsoft JhengHei", Arial, sans-serif; margin: 20px; background: #f5f5f5; }
-        h1 { color: #2c3e50; text-align: center; }
-        .filters { margin: 20px 0; padding: 15px; background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-        input, select { padding: 8px; margin: 5px; border: 1px solid #ddd; border-radius: 4px; }
-        table { width: 100%; border-collapse: collapse; background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
-        th { background: #3498db; color: white; position: sticky; top: 0; }
-        tr:hover { background: #f1f1f1; }
-        .reminder { color: #e74c3c; font-weight: bold; }
-        .link { color: #2980b9; }
-        .section { margin: 30px 0; }
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        input, select { margin: 10px 5px; padding: 5px; }
+        .reminder { background-color: #fff3cd; }
     </style>
 </head>
 <body>
-    <h1>香港升學資訊總覽（直資／私立中小學 + 31校網官津）</h1>
-    <p style="text-align:center; color:#7f8c8d;">最後更新：2026-10-19 | 適用於 Mitchell (2029中一) & Mason (2028小一)</p>
+    <h1>香港直資／私立中小學及31校網官津小學升學資訊</h1>
+    <p>最後更新：2026-11-02 | 針對 Mitchell (P4, S1 2029) 及 Mason (K2, P1 2028)</p>
+    
+    <input type="text" id="search" placeholder="搜尋學校名稱..." onkeyup="filterTable()">
+    <select id="typeFilter" onchange="filterTable()">
+        <option value="">所有類型</option>
+        <option value="直資">直資</option>
+        <option value="資助">資助/官立</option>
+        <option value="私立">私立</option>
+    </select>
+    <select id="levelFilter" onchange="filterTable()">
+        <option value="">所有學段</option>
+        <option value="中學">中學</option>
+        <option value="小學">小學</option>
+    </select>
 
-    <div class="filters">
-        <input type="text" id="searchInput" placeholder="搜尋學校名稱..." onkeyup="filterTable()">
-        <select id="typeFilter" onchange="filterTable()">
-            <option value="">所有類型</option>
-            <option value="直資中學">直資中學</option>
-            <option value="官津中學">官津中學</option>
-            <option value="直資小學">直資小學</option>
-            <option value="官津小學">官津小學</option>
-        </select>
-        <select id="districtFilter" onchange="filterTable()">
-            <option value="">所有地區</option>
-            <option value="港島">港島</option>
-            <option value="九龍">九龍</option>
-            <option value="新界">新界</option>
-        </select>
-    </div>
-
-    <div class="section">
-        <h2>重點學校列表</h2>
-        <table id="schoolTable">
-            <thead>
-                <tr>
-                    <th>學校</th>
-                    <th>類型</th>
-                    <th>地區</th>
-                    <th>開放日／簡介會</th>
-                    <th>申請日期</th>
-                    <th>面試日期</th>
-                    <th>報名連結</th>
-                    <th>Reminder</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr data-type="直資中學" data-district="港島">
-                    <td>聖士提反書院</td>
-                    <td>直資中學</td>
-                    <td>港島</td>
-                    <td>2026-10-10 & 10-24 1:30-5:00</td>
-                    <td>2026-10-10 至 11-30</td>
-                    <td>待公布</td>
-                    <td><a class="link" href="https://www.ssc.edu.hk/zh_tw/site/view?name=Application_S1" target="_blank">申請</a></td>
-                    <td class="reminder">Mitchell: 可先了解課程及寄宿；Mason: 較早</td>
-                </tr>
-                <tr data-type="直資中學" data-district="九龍">
-                    <td>拔萃男書院</td>
-                    <td>直資中學</td>
-                    <td>九龍</td>
-                    <td>賣物會 11-08 免費參觀</td>
-                    <td>2026-10-17 至 11-17</td>
-                    <td>個別通知</td>
-                    <td><a class="link" href="https://www.dbs.edu.hk/" target="_blank">官網</a></td>
-                    <td class="reminder">Mitchell: 留意申請截止；熱門男校</td>
-                </tr>
-                <tr data-type="直資中學" data-district="九龍">
-                    <td>匯基書院（東九龍）</td>
-                    <td>直資中學</td>
-                    <td>九龍</td>
-                    <td>簡介會 2026-10-17</td>
-                    <td>2026-09-28 至 2027-01-04</td>
-                    <td>2027-01-16, 01-30</td>
-                    <td><a class="link" href="https://admission.uccke.edu.hk/" target="_blank">申請</a></td>
-                    <td class="reminder">申請期長，適合觀察</td>
-                </tr>
-                <tr data-type="直資中學" data-district="九龍">
-                    <td>基督教崇真中學</td>
-                    <td>直資中學</td>
-                    <td>九龍</td>
-                    <td>2026-10-25 簡介會</td>
-                    <td>11月公布</td>
-                    <td>待公布</td>
-                    <td><a class="link" href="https://www.ttca.edu.hk/" target="_blank">官網</a></td>
-                    <td class="reminder">本週有簡介會</td>
-                </tr>
-                <tr data-type="直資中學" data-district="新界">
-                    <td>啓思中學</td>
-                    <td>直資中學</td>
-                    <td>新界</td>
-                    <td>2026-10-31 11:00-15:30 開放日</td>
-                    <td>2026-09-15 至 11-24</td>
-                    <td>持續進行</td>
-                    <td><a class="link" href="https://www.css.edu.hk/" target="_blank">官網</a></td>
-                    <td class="reminder">Mitchell: 可參加小五小六課堂體驗</td>
-                </tr>
-                <tr data-type="官津中學" data-district="九龍">
-                    <td>華仁書院（九龍）</td>
-                    <td>官津中學</td>
-                    <td>九龍</td>
-                    <td>2026-11-07 09:00-13:00</td>
-                    <td>中一自行分配 2027-01</td>
-                    <td>待公布</td>
-                    <td><a class="link" href="https://wyk.edu.hk/" target="_blank">報名開放日</a></td>
-                    <td class="reminder">11月開放日，適合Mitchell了解</td>
-                </tr>
-                <tr data-type="官津中學" data-district="港島">
-                    <td>聖公會鄧肇堅中學</td>
-                    <td>官津中學</td>
-                    <td>港島</td>
-                    <td>2026-11-07 09:00-13:00</td>
-                    <td>中一自行分配</td>
-                    <td>待公布</td>
-                    <td><a class="link" href="https://www.tsk.edu.hk/" target="_blank">報名</a></td>
-                    <td class="reminder">本週起可報名開放日</td>
-                </tr>
-                <tr data-type="直資小學" data-district="九龍">
-                    <td>福建中學附屬學校</td>
-                    <td>直資小學</td>
-                    <td>九龍</td>
-                    <td>2026-07-04 開放日</td>
-                    <td>2026-06-01 至 10-09</td>
-                    <td>10月及11月</td>
-                    <td><a class="link" href="https://www.fms.edu.hk/" target="_blank">官網</a></td>
-                    <td class="reminder">Mason: 申請期已過大半，留意結果</td>
-                </tr>
-                <tr data-type="直資小學" data-district="港島">
-                    <td>港大同學會小學</td>
-                    <td>直資小學</td>
-                    <td>港島</td>
-                    <td>2026-05-02 簡介會</td>
-                    <td>2026-05-02 至 05-23</td>
-                    <td>9月及10-11月</td>
-                    <td><a class="link" href="https://www.hkugaps.edu.hk/" target="_blank">官網</a></td>
-                    <td class="reminder">Mason: 已截止，準備面試或下年</td>
-                </tr>
-                <tr data-type="官津小學" data-district="九龍">
-                    <td>油蔉地天主教小學（海泓道）</td>
-                    <td>官津小學</td>
-                    <td>九龍 (31校網)</td>
-                    <td>2026-09-12 簡介會（已過）</td>
-                    <td>自行分配 9月；叩門6月</td>
-                    <td>叩門面試6月</td>
-                    <td><a class="link" href="https://www.ytcps.edu.hk/" target="_blank">官網</a></td>
-                    <td class="reminder">Mason: 31校網熱門，留意明年自行分配</td>
-                </tr>
-                <tr data-type="官津小學" data-district="九龍">
-                    <td>循道學校</td>
-                    <td>官津小學</td>
-                    <td>九龍 (31校網)</td>
-                    <td>2026-09 簡介會（已過）</td>
-                    <td>自行分配 9月</td>
-                    <td>待定</td>
-                    <td><a class="link" href="https://www.methodist.edu.hk/" target="_blank">官網</a></td>
-                    <td class="reminder">31校網選擇之一</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
+    <table id="schoolTable">
+        <thead>
+            <tr>
+                <th>學校</th>
+                <th>類型</th>
+                <th>地區</th>
+                <th>學段</th>
+                <th>簡介會/開放日</th>
+                <th>申請日期</th>
+                <th>報名連結</th>
+                <th>Reminder</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>聖保羅男女中學</td>
+                <td>直資男女</td>
+                <td>中西區</td>
+                <td>中學</td>
+                <td>2026-11-07 10:00</td>
+                <td>2026-10-26 至 11-13</td>
+                <td><a href="https://www.spcc.edu.hk/" target="_blank">官網</a></td>
+                <td class="reminder">今日起預約簡介會！針對Mitchell優先</td>
+            </tr>
+            <tr>
+                <td>聖保羅書院</td>
+                <td>直資男</td>
+                <td>中西區</td>
+                <td>中學</td>
+                <td>2026-11-07 09:00 & 12:00</td>
+                <td>2026-11-07 至 11-30</td>
+                <td><a href="https://www.spc.edu.hk/" target="_blank">官網</a></td>
+                <td class="reminder">男校，適合Mitchell</td>
+            </tr>
+            <tr>
+                <td>港大同學會書院</td>
+                <td>直資男女</td>
+                <td>南區</td>
+                <td>中學</td>
+                <td>2026-12-05</td>
+                <td>2026-11-13 至 12-14</td>
+                <td><a href="https://www.hkugac.edu.hk/" target="_blank">官網</a></td>
+                <td class="reminder">今日起登記簡介會抽籤</td>
+            </tr>
+            <tr>
+                <td>中華基金中學</td>
+                <td>直資男女</td>
+                <td>東區</td>
+                <td>中學</td>
+                <td>2026-11-14/15</td>
+                <td>2026-10-06 至 12-14</td>
+                <td><a href="https://cfss.edu.hk/" target="_blank">官網</a></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>保良局顏寶鈴書院</td>
+                <td>直資男女</td>
+                <td>九龍城</td>
+                <td>中學</td>
+                <td>2026-11-21</td>
+                <td>2026-11-16 至 12-24</td>
+                <td><a href="http://www.npl.edu.hk" target="_blank">官網</a></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>油蔖地天主教小學</td>
+                <td>資助男女</td>
+                <td>31校網</td>
+                <td>小學</td>
+                <td>持續關注</td>
+                <td>2027年9月自行分配</td>
+                <td><a href="https://www.edb.gov.hk/" target="_blank">教育局</a></td>
+                <td class="reminder">針對Mason，31校網重點</td>
+            </tr>
+            <tr>
+                <td>循道學校</td>
+                <td>資助男女</td>
+                <td>31校網</td>
+                <td>小學</td>
+                <td>持續關注</td>
+                <td>2027年9月</td>
+                <td></td>
+                <td class="reminder">一條龍潛力，適合Mason</td>
+            </tr>
+            <tr>
+                <td>嘉諾撒聖瑪利學校</td>
+                <td>資助女</td>
+                <td>31校網</td>
+                <td>小學</td>
+                <td>持續關注</td>
+                <td>2027年9月</td>
+                <td></td>
+                <td>純女校，可略過</td>
+            </tr>
+        </tbody>
+    </table>
 
     <script>
         function filterTable() {
-            const search = document.getElementById('searchInput').value.toLowerCase();
+            const search = document.getElementById('search').value.toLowerCase();
             const type = document.getElementById('typeFilter').value;
-            const district = document.getElementById('districtFilter').value;
+            const level = document.getElementById('levelFilter').value;
             const rows = document.querySelectorAll('#schoolTable tbody tr');
-
             rows.forEach(row => {
                 const text = row.innerText.toLowerCase();
-                const rowType = row.getAttribute('data-type');
-                const rowDistrict = row.getAttribute('data-district');
-                const matchSearch = text.includes(search);
-                const matchType = !type || rowType === type;
-                const matchDistrict = !district || rowDistrict.includes(district);
-                row.style.display = (matchSearch && matchType && matchDistrict) ? '' : 'none';
+                const typeMatch = type === '' || row.cells[1].innerText.includes(type);
+                const levelMatch = level === '' || row.cells[3].innerText.includes(level);
+                row.style.display = (text.includes(search) && typeMatch && levelMatch) ? '' : 'none';
             });
         }
     </script>
-
-    <p style="text-align:center; margin-top:40px; color:#95a5a6;">資料僅供參考，以學校官方公布為準。請定期檢查各校網站。</p>
 </body>
 </html>
